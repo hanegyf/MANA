@@ -1,10 +1,10 @@
-# MANA 🔬
+# MANA
 
 **Molecular Architecture for Near-infrared Absorbers**
 
 A deep learning framework for predicting photophysical properties of photosensitizers using equivariant graph neural networks. MANA predicts absorption wavelengths (λ_max) and singlet oxygen quantum yields (Φ_Δ) in solvent-aware environments.
 
-## 🎯 Overview
+## Overview
 
 MANA is a multi-task neural network architecture built on the PaiNN (Polarizable Atom Interaction Neural Network) backbone. It processes molecular structures and solvent information to predict key photophysical properties relevant for applications like photodynamic therapy (PDT) and near-infrared imaging.
 
@@ -15,7 +15,7 @@ MANA is a multi-task neural network architecture built on the PaiNN (Polarizable
 - **3D conformer generation** from SMILES strings
 - Predicts λ_max (absorption) and Φ_Δ (singlet oxygen quantum yields)
 
-## 🏗️ Architecture
+## Architecture
 
 MANA uses a dual-stream architecture:
 
@@ -32,7 +32,7 @@ Solvent Shell   → Embedding → PaiNN Layers → Global Pooling ↗           
 - **PaiNN Layers**: 4 stacked equivariant message-passing layers (128-dim hidden)
 - **Task Heads**: Specialized prediction heads for different photophysical properties
 
-## 📊 Training Strategy
+## Training Strategy
 
 MANA uses a **2-phase training approach**:
 
@@ -45,7 +45,7 @@ Each phase supports:
 - Learning rate scheduling (ReduceLROnPlateau)
 - Loss component tracking
 
-## 🚀 Installation
+## Installation
 
 ### Requirements
 ```bash
@@ -71,7 +71,7 @@ cd MANA
 pip install -r requirements.txt  # Create this from dependencies above
 ```
 
-## 📖 Usage
+## Usage
 
 ### Training
 
@@ -149,7 +149,7 @@ results = screen_molecules(
 )
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 MANA/
@@ -179,7 +179,7 @@ MANA/
 └── notes/                     # Development notes
 ```
 
-## 📈 Performance Metrics
+## Performance Metrics
 
 MANA evaluates performance using:
 - **λ_max**: RMSE, MAE, R² correlation
@@ -187,7 +187,7 @@ MANA evaluates performance using:
 - **Solvatochromic shifts**: Prediction of λ_vacuum vs λ_solvated
 - **Combined utility**: Gaussian(λ) × clipped(Φ_Δ) for NIR scoring
 
-## 🔬 Datasets
+## Datasets
 
 MANA supports HDF5 datasets with the following structure:
 
@@ -217,7 +217,7 @@ python scripts/data/build_phi_dataset.py \
     --num-conformers 10
 ```
 
-## 🎨 Visualization
+## Visualization
 
 Generate architecture diagrams:
 ```bash
@@ -235,14 +235,14 @@ python scripts/miscellaneous/visualize_mol.py \
     --model models/phase2/best_model.pth
 ```
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Built using PyTorch Geometric and RDKit
 - PaiNN architecture inspired by Schütt et al. (2021)
 - Dataset processing leverages the Deep4Chem and Wilkinson photosensitizer databases
 
 
-## 🔗 References
+## References
 
 - **PaiNN**: Schütt et al., "Equivariant message passing for the prediction of tensorial properties and molecular spectra", ICML 2021
 - **PyTorch Geometric**: Fey & Lenssen, "Fast Graph Representation Learning with PyTorch Geometric", 2019
